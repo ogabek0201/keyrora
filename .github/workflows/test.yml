@@ -1,0 +1,76 @@
+name: Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Sources/**', 'Resources/**', 'build.sh', '.github/workflows/test.yml']
+
+concurrency:
+  group: test-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  # Проверяет архив, который скачивают люди: он собран на другой версии macOS.
+  released:
+    if: github.event_name == 'workflow_dispatch'
+    permissions: { contents: read }
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - run: |
+          TAG=$(gh release list -R "$GITHUB_REPOSITORY" -L 1 --json tagName -q '.[0].tagName'); echo "release $TAG"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p '*.zip' -p '*.sha256'
+          shasum -a 256 -c *.sha256
+          ditto -x -k Keyrora-*.zip app
+          codesign --verify --strict app/Keyrora.app && echo "signature intact"
+          sw_vers -productVersion
+      - run: app/Keyrora.app/Contents/MacOS/Keyrora --selftest
+      - run: app/Keyrora.app/Contents/MacOS/Keyrora --stress 20
+      - run: open app/Keyrora.app; sleep 8; pgrep -x Keyrora
+
+  test:
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions
+        run: sw_vers; sysctl -n hw.model; swift --version 2>&1 | head -1; xcrun --show-sdk-version
+      - name: Backlight API on this macOS
+        run: |
+          cat > /tmp/p.m <<'P'
+          #import <Foundation/Foundation.h>
+          #import <objc/runtime.h>
+          #import <dlfcn.h>
+          int main() { dlopen("/System/Library/PrivateFrameworks/CoreBrightness.framework/CoreBrightness", RTLD_NOW);
+            Class c = NSClassFromString(@"KeyboardBrightnessClient"); printf("class %s\n", c ? "found" : "MISSING"); unsigned n = 0;
+            Method *m = class_copyMethodList(c, &n);
+            for (unsigned i = 0; i < n; i++) printf("%s  %s\n", sel_getName(method_getName(m[i])), method_getTypeEncoding(m[i])); }
+          P
+          clang -fobjc-arc -framework Foundation /tmp/p.m -o /tmp/p && /tmp/p
+      - name: Build
+        run: ./build.sh
+      - name: Self-test
+        run: build/Keyrora.app/Contents/MacOS/Keyrora --selftest
+      - name: Stress
+        run: build/Keyrora.app/Contents/MacOS/Keyrora --stress 30
+      - name: Normal launch stays alive
+        run: |
+          open build/Keyrora.app; sleep 8
+          pgrep -x Keyrora
+          pkill -TERM -x Keyrora; sleep 2
+          ! pgrep -x Keyrora
+      - name: Crash reports
+        if: always()
+        run: |
+          for f in ~/Library/Logs/DiagnosticReports/*eyrora*; do [ -f "$f" ] && head -c 6000 "$f"; done; true

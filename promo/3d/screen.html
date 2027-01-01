@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style><canvas id="c" width="3024" height="1964"></canvas>
+<script>
+// Экран MacBook Pro 14 (1512x982 точек, 2x). Эффекты считаются по тем же формулам, что Sources/Overlay.swift.
+const W=1512,H=982,c=document.getElementById('c'),g=c.getContext('2d',{colorSpace:'srgb'}),F='system-ui, BlinkMacSystemFont, "Helvetica Neue"';
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k,smooth=k=>{k=clamp(k);return k*k*(3-2*k)};
+function easeOut(x){x=clamp(x);let u=x;for(let i=0;i<6;i++){const f=3*u*u*(1-u)*.58+u**3-x,d=3*.58*(2*u-3*u*u)+3*u*u;u-=f/(d||1e-6);u=clamp(u)}return 3*u*u*(1-u)+u**3}
+function hsb(h,s,b){h=((h%1)+1)%1*6;const i=Math.floor(h),f=h-i,p=b*(1-s),q=b*(1-s*f),t=b*(1-s*(1-f));return [[b,t,p],[q,b,p],[p,b,t],[p,q,b],[t,p,b],[b,p,q]][i%6].map(v=>Math.round(v*255))}
+const theme={neon:x=>hsb(x*.88,.85,1),ocean:x=>hsb(.45+x*.2,.8,1),sunset:x=>hsb(.86+x*.26,.8,1),mono:()=>[255,255,255]};
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function rand(seed){let s=seed*7919+13;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function radial(x,y,r,stops,col,alpha,flat=1){if(alpha<=.002||r<1)return;g.save();g.translate(x,y);g.scale(1,flat);g.globalAlpha=alpha;
+  const gr=g.createRadialGradient(0,0,0,0,0,r);for(const[p,a]of stops)gr.addColorStop(p,rgba(col,a));g.fillStyle=gr;g.fillRect(-r,-r,2*r,2*r);g.restore()}
+const RING=[[0,0],[.62,0],[.84,.22],[.93,.85],[1,0]],GLOW=[[0,1],[.35,.45],[1,0]];
+const ring=(age,x,y,col,r,time,o)=>{if(age<0||age>time)return;const e=easeOut(age/time);radial(x,y,r*mix(.04,1,e),RING,col,.95*o*(1-e))};
+const glow=(age,x,y,col,r,time,op,o,flat=1)=>{if(age<0||age>time)return;const e=easeOut(age/time);radial(x,y,r*mix(.6,1,e),GLOW,col,op*o*(1-e),flat)};
+const pulse=(age,x,y,col,r,time,flat)=>{if(age<0||age>time)return;const e=easeOut(age/time);radial(x,y,r*mix(.9,1,e),GLOW,col,.9*(e<.3?e/.3:(1-e)/.7),flat)};
+function sparks(age,x,y,col,h,o,seed){const R=rand(seed);for(let i=0;i<18;i++){const d=mix(6,13,R()),white=R()*.5,dx=mix(-150,150,R()),top=h*mix(.35,1,R()),dur=mix(.55,.95,R());
+  if(age<0||age>dur)continue;const e=easeOut(age/dur),a=e<.55?1:1-(e-.55)/.45,m=1-e,px=m*m*x+2*m*e*(x+dx*.6)+e*e*(x+dx),py=m*m*y+2*m*e*(y-top*1.4)+e*e*(y-top*.55);
+  g.globalAlpha=a*o;g.fillStyle=rgba(col.map(v=>Math.round(mix(v,255,white))),1);g.beginPath();g.arc(px,py,d/2*mix(1,.3,e),0,7);g.fill()}g.globalAlpha=1}
+function effects(ev,t,signals=[]){for(const e of ev){const age=t-e.t;if(age<0||age>1.6||e.effect==='none')continue;
+    const col=theme[e.theme](e.x),x=W*(.06+.88*e.x),mid=W/2,z=.7+.5*e.heat,o=.7+.3*e.heat;
+    if(e.kind==='enter'){ring(age,mid,H,col,W*z*.75,1.3,o);glow(age,mid,H,col,W*z*.35,.8,.6,o);continue}
+    if(e.kind==='space'){glow(age,mid,H,col,W*z*.42,.7,.8,o,.22);continue}
+    if(e.effect==='wave'){glow(age,x,H,col,W*z*.10,.5,.55,o);ring(age,x,H,col,W*z*.34,.95,o)}
+    if(e.effect==='glow')glow(age,x,H,col,W*z*.20,.9,.7,o);
+    if(e.effect==='sparks'){glow(age,x,H,col,W*z*.07,.4,.6,o);sparks(age,x,H,col,H*.38*z,o,Math.round(e.t*1000))}}
+  for(const s of signals)for(const d of[0,.75])pulse(t-s-d,W/2,H,[48,209,88],W*.62,.63,.35)}
+
+// ---- обои: ночное сияние над холмами, рисуем сами
+const wall=new OffscreenCanvas(3024,1964);
+function paintWall(){const k=wall.getContext('2d');k.scale(2,2);let s=k.createLinearGradient(0,0,0,H);s.addColorStop(0,'#070a1f');s.addColorStop(.55,'#0d1836');s.addColorStop(1,'#0a1a2c');k.fillStyle=s;k.fillRect(0,0,W,H);
+  const R=rand(11);for(let i=0;i<260;i++){k.fillStyle=`rgba(220,230,255,${.1+.5*R()**3})`;k.beginPath();k.arc(R()*W,R()*H*.7,.35+.75*R(),0,7);k.fill()}
+  const L=new OffscreenCanvas(W,H),a=L.getContext('2d');a.globalCompositeOperation='lighter';
+  for(const[base,amp,ht,c0,c1,sd,al]of[[560,54,430,[36,220,160],[90,60,200],1,.34],[650,40,340,[40,200,220],[150,60,190],2,.26],[500,66,320,[80,235,150],[60,90,220],3,.20]])
+    for(let x=0;x<W;x+=2){const u=x/W,y=base+amp*Math.sin(u*5.1+sd*1.7)+amp*.5*Math.sin(u*11.3+sd*4),n=.45+.55*Math.sin(u*37+sd*9)*Math.sin(u*13.7+sd),h=ht*(.65+.35*Math.sin(u*7+sd*3)),v=al*(.3+.7*Math.max(0,n));
+      const q=a.createLinearGradient(0,y,0,y-h);q.addColorStop(0,rgba(c0,0));q.addColorStop(.07,rgba(c0,v));q.addColorStop(.42,rgba(c1,v*.5));q.addColorStop(1,rgba(c1,0));a.fillStyle=q;a.fillRect(x,y-h,2,h)}
+  k.save();k.globalCompositeOperation='screen';k.filter='blur(9px)';k.drawImage(L,0,0,W,H);k.filter='blur(60px)';k.globalAlpha=.55;k.drawImage(L,0,0,W,H);k.restore();
+  for(const[y0,a,f,col]of[[742,46,3.1,'#0a1a2b'],[806,38,4.3,'#07121f'],[872,30,5.7,'#040b14']]){k.fillStyle=col;k.beginPath();k.moveTo(0,H);for(let x=0;x<=W;x+=6)k.lineTo(x,y0+a*Math.sin(x/W*f*2+y0)+a*.4*Math.sin(x/W*f*5+y0*2));k.lineTo(W,H);k.fill()}}
+
+function menubar(){g.fillStyle='rgba(8,12,30,.34)';g.fillRect(0,0,W,37);g.fillStyle='rgba(255,255,255,.92)';g.textBaseline='middle';g.textAlign='left';let x=26;
+  for(const[i,s]of['Writer','File','Edit','Format','View','Window','Help'].entries()){g.font=`${i?500:700} 14px ${F}`;g.fillText(s,x,19);x+=g.measureText(s).width+21}
+  g.textAlign='right';g.font=`500 14px ${F}`;g.fillText('Thu 31 Dec  21:04',W-20,19);const kx=W-168;
+  g.beginPath();g.roundRect(kx-8,11,16,16,4.4);g.fill();g.strokeStyle='#141a36';g.lineWidth=1.9;g.lineCap='round';g.beginPath();g.moveTo(kx-2.6,15.2);g.lineTo(kx-2.6,22.8);g.moveTo(kx-2.4,19.8);g.lineTo(kx+2.8,15.2);g.moveTo(kx-.5,18.2);g.lineTo(kx+3,22.8);g.stroke();
+  // батарея
+  const bx=W-212;g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.1;g.beginPath();g.roundRect(bx-12,13.5,23,11.5,3.4);g.stroke();g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.roundRect(bx-10.2,15.3,16,7.9,1.9);g.fill();g.beginPath();g.roundRect(bx+12.4,17.3,1.6,4,.8);g.fill()}
+
+function win(x,y,w,h,title){g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=110;g.shadowOffsetY=44;g.fillStyle='rgb(24,26,34)';g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.restore();
+  g.save();g.beginPath();g.roundRect(x,y,w,h,14);g.clip();g.fillStyle='#16181f';g.fillRect(x,y,w,h);g.fillStyle='#1e2029';g.fillRect(x,y,w,46);g.fillStyle='rgba(255,255,255,.07)';g.fillRect(x,y+45.5,w,.8);g.restore();
+  g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1;g.beginPath();g.roundRect(x+.5,y+.5,w-1,h-1,13.5);g.stroke();
+  ['#ff5f57','#febc2e','#28c840'].forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(x+24+i*21,y+23,6.3,0,7);g.fill()});
+  g.fillStyle='rgba(255,255,255,.62)';g.font=`600 13.5px ${F}`;g.textAlign='center';g.textBaseline='middle';g.fillText(title,x+w/2,y+23)}
+
+// Строка печатается по событиям, свежие буквы ещё светятся цветом своей клавиши.
+function typed(text,times,ev,t,x,y,size,weight){g.font=`${weight} ${size}px ${F}`;g.textAlign='left';g.textBaseline='alphabetic';let n=0;
+  for(let i=0;i<text.length;i++){if(t<times[i])break;n=i+1;const e=ev.find(v=>Math.abs(v.t-times[i])<.0006),k=1-smooth((t-times[i])/.7),col=theme[e.theme](e.x).map(v=>Math.round(mix(240,v,k)));
+    g.fillStyle=rgba(col,1);g.fillText(text[i],x+g.measureText(text.slice(0,i)).width,y)}
+  const cx=x+g.measureText(text.slice(0,n)).width+size*.05,idle=t-(times[n-1]??-9);
+  if(idle<.5||Math.floor(idle*2)%2===0){g.fillStyle='#4cc2ff';g.fillRect(cx,y-size*.82,Math.max(2,size*.045),size*1.04)}}
+function begin(){g.setTransform(2,0,0,2,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.drawImage(wall,0,0,W,H)}
+
+// ---- проба для одного кадра
+const KEY={};for(const[s,st,r]of[['1234567890-=',1,1],['qwertyuiop[]\\',1.5,2],["asdfghjkl;'",1.75,3],['zxcvbnm,./',2.25,4]])[...s].forEach((ch,i)=>KEY[ch]=[r,st+i]);KEY[' ']=[5,4.25];
+function typeLine(text,t0,cps,th,ef,heat){const ev=[],times=[];let t=t0;for(const ch of text){const[r,cx]=KEY[ch.toLowerCase()];times.push(t);ev.push({t,row:r,col:cx,x:(cx+(r===5?5:1)/2)/14.5,kind:r===5?'space':'normal',theme:th,effect:ef,heat});t+=1/cps}return{ev,times,end:t}}
+window.still=(text='Every key makes light.',upto=1e9,th='neon',ef='wave')=>{const L=typeLine(text,0,7.5,th,ef,.8),t=Math.min(upto,L.end)-.06;begin();menubar();
+  const w=1010,h=520,x=(W-w)/2,y=150;win(x,y,w,h,'Untitled');typed(text,L.times,L.ev,t,x+92,y+250,74,700);
+  g.font=`400 21px ${F}`;effects(L.ev,t);return{ev:L.ev,t}};
+paintWall();
+
+// ---- весь ролик по времени: D = events.json
+let D;const at=e=>D.events.find(v=>Math.abs(v.t-e)<.0006);
+function bigText(o,t,x,y,size,left){g.font=`700 ${size}px ${F}`;g.textAlign='left';g.textBaseline='alphabetic';if(!left)x-=g.measureText(o.text).width/2;let n=0;
+  for(let i=0;i<o.text.length;i++){if(t<o.times[i])break;n=i+1;const e=at(o.times[i]),k=1-smooth((t-o.times[i])/.75),c=theme[e.theme](e.x);
+    g.shadowColor=rgba(c,k);g.shadowBlur=k>.02?70*k:0;g.fillStyle=rgba(c.map(v=>Math.round(mix(242,v,k))),1);g.fillText(o.text[i],x+g.measureText(o.text.slice(0,i)).width,y)}
+  g.shadowBlur=0;const idle=t-(o.times[n-1]??-9);if(idle<.5||Math.floor(idle*2)%2===0){g.fillStyle='#4cc2ff';g.fillRect(x+g.measureText(o.text.slice(0,n)).width+size*.05,y-size*.82,Math.max(3,size*.05),size*1.04)}}
+function fit(text,max,size){g.font=`700 100px ${F}`;return Math.min(size,max/g.measureText(text).width*100)}
+function editor(t,o,leaving){const w=1130,h=560,x=(W-w)/2,y=128;win(x,y,w,h,'Untitled');g.save();g.beginPath();g.rect(x,y+47,w,h-47);g.clip();
+  if(leaving){const k=(t-leaving.end)/.28;if(k<1){g.globalAlpha=1-smooth(k);bigText(leaving,t,x+80,y+300-150*easeOut(k),fit(leaving.text,w-190,84),1);g.globalAlpha=1}}
+  if(o)bigText(o,t,x+80,y+300,fit(o.text,w-190,84),1);g.restore()}
+function player(t){const m=D.marks,w=760,h=430,x=(W-w)/2,y=196;win(x,y,w,h,'Music');const s=250,ax=x+46,ay=y+46+(h-46-s)/2,a=t-m.music;
+  g.save();g.beginPath();g.roundRect(ax,ay,s,s,18);g.clip();const q=g.createLinearGradient(ax,ay,ax+s,ay+s);q.addColorStop(0,'#1fd1a5');q.addColorStop(.5,'#2f6bff');q.addColorStop(1,'#a13bd8');g.fillStyle=q;g.fillRect(ax,ay,s,s);
+  g.globalCompositeOperation='screen';for(let i=0;i<5;i++){g.strokeStyle=`rgba(255,255,255,${.5-.08*i})`;g.lineWidth=5;g.beginPath();g.arc(ax+s/2,ay+s,34+i*40,Math.PI,0);g.stroke()}g.restore();
+  const tx=ax+s+44,tw=x+w-46-tx;g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#f2f3f7';g.font=`700 44px ${F}`;g.fillText('Night Shift',tx,ay+58);g.fillStyle='rgba(255,255,255,.55)';g.font=`500 23px ${F}`;g.fillText('Keyrora',tx,ay+94);
+  g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.roundRect(tx,ay+134,tw,6,3);g.fill();const k=.30+(D.cam?0:a*.012);g.fillStyle='#fff';g.beginPath();g.roundRect(tx,ay+134,tw*k,6,3);g.fill();
+  const cx=tx+tw/2,cy=ay+200;g.fillRect(cx-13,cy-18,9,36);g.fillRect(cx+5,cy-18,9,36);for(const d of[-1,1])for(const j of[0,1]){g.beginPath();const bx=cx+d*(74+j*20);g.moveTo(bx+d*20,cy);g.lineTo(bx,cy-14);g.lineTo(bx,cy+14);g.fill()}}
+function terminal(t){const m=D.marks,w=1060,h=500,x=(W-w)/2,y=160,M='ui-monospace, Menlo';win(x,y,w,h,'Terminal');const L=(n,s,c,b=500)=>{g.font=`${b} 27px ${M}`;g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=c;g.fillText(s,x+48,y+112+n*46)};
+  L(0,'$ npm run build && open -g keyrora://done','#f2f3f7',600);if(t<m.enter){g.fillStyle='#4cc2ff';g.fillRect(x+48+g.measureText('$ npm run build && open -g keyrora://done').width+6,y+88,14,30)}
+  const a=t-m.enter;if(a>.1)L(1,'> build','rgba(255,255,255,.5)');if(a>.2)L(2,'compiling '+Math.min(128,Math.round(128*easeOut((a-.2)/.75)))+' / 128','rgba(255,255,255,.72)');
+  if(a>.2){g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.roundRect(x+48,y+232,w-96,8,4);g.fill();g.fillStyle='#30d158';g.beginPath();g.roundRect(x+48,y+232,Math.max(8,(w-96)*easeOut((a-.2)/.75)),8,4);g.fill()}
+  if(t>=m.ok)L(3.75,'✓ built in 1.2s','#30d158',700)}
+window.frame=t=>{begin();const m=D.marks,T=D.texts,cut=t>=m.drop?m.drop:t>=m.a?0:0;let ev=D.events.filter(e=>e.t>=cut),sig=[];
+  for(const k of[m.drop+2,m.drop+4,m.switches,m.switches+1,m.switches+2,m.switches+3,m.music,m.terminal,m.end])if(t>=k)ev=ev.filter(e=>e.t>=k);   // на склейке прошлый эффект не тянется
+  if(t>=3.4&&t<m.a+4.6)editor(t,T[0].times[0]<=t+.7&&t<T[0].end?T[0]:null,t>=T[0].end?T[0]:null);
+  else if(t>=m.a&&t<m.drop)editor(t,T[1],null);
+  else if(t>=m.drop&&t<m.switches){const o=T.find(o=>o.style==='word'&&t<o.end);editor(t,null,null);bigText(o,t,W/2,460,132)}
+  else if(t>=m.switches&&t<m.music){const o=T.find(o=>o.style==='switch'&&t<o.end);editor(t,null,null);bigText(o,t,W/2,460,120)}
+  else if(t>=m.music&&t<m.terminal)player(t);
+  else if(t>=m.terminal&&t<m.end){terminal(t);sig=[m.done]}
+  menubar();
+  if(t>=m.end){const o=T.find(o=>o.style==='logo'),k=smooth((t-m.end-.15)/.5);g.globalAlpha=k;g.drawImage(icon,W/2-118,196-14*(1-k),236,236);g.globalAlpha=1;if(t>=o.times[0]-.3)bigText(o,t,W/2,610,190)}
+  effects(ev,t,sig)};
+let icon;window.load=async(d,src)=>{D=d;icon=new Image();icon.src=src;await icon.decode()};
+</script>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyrora: MacBook светится, когда печатаешь</title>
+<meta name="description" content="Клавиатура вспыхивает, по экрану идут цветные волны, клавиши звучат как механика. Бесплатно, для Mac.">
+<meta name="theme-color" content="#050608">
+<link rel="canonical" href="https://ogabek0201.github.io/keyrora/ru/">
+<link rel="alternate" hreflang="en" href="https://ogabek0201.github.io/keyrora/">
+<link rel="alternate" hreflang="ru" href="https://ogabek0201.github.io/keyrora/ru/">
+<link rel="alternate" hreflang="x-default" href="https://ogabek0201.github.io/keyrora/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MacBook светится, когда печатаешь">
+<meta property="og:description" content="Клавиатура вспыхивает, по экрану идут цветные волны, клавиши звучат как механика. Бесплатно, для Mac.">
+<meta property="og:url" content="https://ogabek0201.github.io/keyrora/ru/">
+<meta property="og:image" content="https://ogabek0201.github.io/keyrora/img/share-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../img/nunito.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../img/hero-dim.webp" as="image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="stage" id="stage" aria-hidden="true">
+    <img src="../img/hero-dim.webp" alt="" width="2880" height="1620">
+    <img src="../img/hero-lit.webp" alt="" width="2880" height="1620" id="lit">
+    <div id="deck"><div id="spill"></div></div>
+    <canvas id="screen" width="1512" height="982"></canvas>
+    <div id="keys"></div>
+  </div>
+
+  <header>
+    <a class="brand" href="#top"><img src="../img/icon.png" alt="" width="36" height="36">Keyrora</a>
+    <nav><a href="../" hreflang="en" lang="en">English</a><a href="https://github.com/ogabek0201/keyrora">GitHub</a></nav>
+  </header>
+
+  <div class="pitch">
+    <h1>MacBook светится, когда печатаешь</h1>
+    <p class="lead">Клавиатура вспыхивает, по экрану идут цветные волны, а клавиши звучат как механика. <b class="on-mac">Попробуй: печатай прямо сейчас.</b><b class="on-phone">Попробуй: нажимай на клавиши.</b></p>
+    <div class="get on-mac">
+      <a class="button" data-download href="https://github.com/ogabek0201/keyrora/releases/download/v1.5.2/Keyrora-1.5.2.zip">Скачать для Mac</a>
+      <p>Бесплатно, 1,6 МБ. Нужен Mac с чипом Apple (M1 или новее) и macOS 15 или новее.</p>
+    </div>
+    <div class="get on-phone">
+      <button class="button" type="button" data-share>Отправить себе на Mac</button>
+      <p role="status" data-share-note>Keyrora ставится только на Mac. Отправь себе ссылку и открой её там.</p>
+    </div>
+  </div>
+
+  <div class="desk" role="group" aria-label="Настрой и попробуй">
+    <div class="group"><span id="l-effect">Эффект</span>
+      <div class="seg" role="group" aria-labelledby="l-effect">
+        <button type="button" data-effect="wave" aria-pressed="true">Волна</button><button type="button" data-effect="sparks" aria-pressed="false">Искры</button><button type="button" data-effect="glow" aria-pressed="false">Сияние</button>
+      </div></div>
+    <div class="group"><span id="l-color">Цвета</span>
+      <div class="dots" role="group" aria-labelledby="l-color">
+        <button type="button" data-theme="neon" aria-pressed="true" aria-label="Неон" title="Неон"></button><button type="button" data-theme="ocean" aria-pressed="false" aria-label="Океан" title="Океан"></button><button type="button" data-theme="sunset" aria-pressed="false" aria-label="Закат" title="Закат"></button><button type="button" data-theme="mono" aria-pressed="false" aria-label="Белый" title="Белый"></button>
+      </div></div>
+    <div class="group wide"><span id="l-sound">13 записанных переключателей</span><button type="button" data-mute aria-pressed="false">Без звука</button>
+      <div class="chips" role="group" aria-labelledby="l-sound"><button type="button" data-pack="holypanda" aria-pressed="true">Holy Panda</button><button type="button" data-pack="topre" aria-pressed="false">Topre</button><button type="button" data-pack="mxbrown" aria-pressed="false">Cherry MX Brown</button><button type="button" data-pack="mxblue" aria-pressed="false">Cherry MX Blue</button><button type="button" data-pack="boxnavy" aria-pressed="false">Kailh Box Navy</button><button type="button" data-pack="bluealps" aria-pressed="false">Blue Alps</button><button type="button" data-pack="buckling" aria-pressed="false">Buckling Spring</button><button type="button" data-pack="mxblack" aria-pressed="false">Cherry MX Black</button><button type="button" data-pack="cream" aria-pressed="false">NovelKeys Cream</button><button type="button" data-pack="alpaca" aria-pressed="false">Alpaca</button><button type="button" data-pack="blackink" aria-pressed="false">Gateron Black Ink</button><button type="button" data-pack="redink" aria-pressed="false">Gateron Red Ink</button><button type="button" data-pack="turquoise" aria-pressed="false">Turquoise Tealios</button></div></div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <p class="started" role="status" hidden>Скачивание началось. Осталось три шага.</p>
+  <h2>Как установить</h2>
+  <ol>
+    <li>
+      <div class="art move" aria-hidden="true"><img src="../img/icon.png" alt="" width="88" height="88"><svg viewBox="0 0 60 24" width="60"><path d="M2 12h52m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="folder" viewBox="0 0 96 80" width="96"><path d="M6 16a8 8 0 0 1 8-8h21l9 10h38a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#6f86e8"/><path d="M6 32h84v34a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#8ea2f5"/></svg></div>
+      <h3>Перенеси в «Программы»</h3>
+      <p>Открой скачанный архив и перетащи Keyrora в папку «Программы». Потом запусти её.</p>
+    </li>
+    <li>
+      <div class="art" aria-hidden="true">
+        <div class="alert"><b>Файл «Keyrora» не был открыт</b><span class="yes">Готово</span><span class="no">Переместить в Корзину</span></div>
+        <div class="row"><span>Файл «Keyrora» заблокирован для защиты Вашего Mac.</span><span class="yes">Все равно открыть</span></div>
+      </div>
+      <h3>Разреши первый запуск</h3>
+      <p>Apple эту программу пока не проверяла, поэтому Mac её остановит. Нажми «Готово», а не «Переместить в Корзину». Затем открой «Конфиденциальность и безопасность» и внизу нажми «Все равно открыть».</p>
+      <a class="jump on-mac" href="x-apple.systempreferences:com.apple.preference.security?Security">Открыть эти настройки</a>
+    </li>
+    <li>
+      <div class="art" aria-hidden="true"><div class="row head">Мониторинг ввода</div><div class="row"><img src="../img/icon.png" alt="" width="30" height="30"><span>Keyrora</span><i class="switch"></i></div></div>
+      <h3>Включи «Мониторинг ввода»</h3>
+      <p>Так Keyrora узнаёт, что клавиша нажата. Если Mac после этого закроет программу, открой её снова.</p>
+      <a class="jump on-mac" href="x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent">Открыть «Мониторинг ввода»</a>
+    </li>
+  </ol>
+  <p class="ready">Готово, когда в строке меню появилась закрашенная клавиша K.</p>
+</section>
+
+<section class="film">
+  <h2>Ролик на 38 секунд, лучше со звуком</h2>
+  <video controls playsinline preload="none" poster="../img/film-ru.webp" width="1280" height="720" src="../film-ru.mp4"></video>
+</section>
+
+<section class="trust">
+  <div>
+    <h2>Что ты печатаешь, знаешь только ты</h2>
+    <p>Keyrora видит, какая клавиша нажата, показывает эффект и сразу забывает её. Сохраняются только счётчики нажатий и рекорд скорости, и только на твоём Mac. В интернет программа не выходит: сетевого кода в ней нет. Код открыт, это можно <a href="https://github.com/ogabek0201/keyrora">проверить</a>.</p>
+  </div>
+  <div class="questions"><details><summary>Клавиши будут цветными?</summary><p>Нет. Подсветка у MacBook только белая, поэтому клавиатура вспыхивает белым, а цвета идут по экрану.</p></details>
+<details><summary>На моём MacBook заработает?</summary><p>Вспышки проверены на MacBook Pro с M5. На других моделях с чипом Apple должны работать, но своими глазами я этого не видел. Если клавиатура не вспыхнет, <a href="https://github.com/ogabek0201/keyrora/issues">напиши модель</a>. Волны и звуки от подсветки не зависят.</p></details>
+<details><summary>Сильно ли она грузит Mac?</summary><p>Когда не печатаешь, почти никак: 0,01% одного ядра. Пока печатаешь, перерисовка экрана занимает около 21% одного ядра от батареи и 35% от сети. Это замер на MacBook Pro с M5.</p></details>
+<details><summary>Как её удалить?</summary><p>Выйди из Keyrora через значок K в строке меню и перенеси программу из «Программ» в Корзину.</p></details></div>
+</section>
+
+<section class="last">
+  <h2>Попробуй на своём MacBook</h2>
+  <div class="get on-mac"><a class="button" data-download href="https://github.com/ogabek0201/keyrora/releases/download/v1.5.2/Keyrora-1.5.2.zip">Скачать для Mac</a><p>Бесплатно, 1,6 МБ. Нужен Mac с чипом Apple (M1 или новее) и macOS 15 или новее.</p></div>
+  <div class="get on-phone"><button class="button" type="button" data-share>Отправить себе на Mac</button><p role="status" data-share-note>Keyrora ставится только на Mac. Отправь себе ссылку и открой её там.</p></div>
+</section>
+
+<footer>
+  <p>Keyrora бесплатна, <a href="https://github.com/ogabek0201/keyrora">код открыт</a> по лицензии MIT. Записи переключателей: <a href="https://github.com/tplai/kbsim">kbsim</a>, Thomas Lai.</p>
+  <p>MacBook и macOS принадлежат Apple Inc. Keyrora с Apple не связана.</p>
+</footer>
+
+<script id="data" type="application/json">{"lang":"ru","root":"../","scene":{"screen":[[0.40511,0.1139],[0.80909,0.08323],[0.82846,0.54286],[0.42568,0.5984]],"keys":[[0,0,0.4689,0.6545],[0,1.5,0.5028,0.6495],[0,2.5,0.5296,0.6456],[0,3.5,0.5563,0.6417],[0,4.5,0.5828,0.6379],[0,5.5,0.609,0.634],[0,6.5,0.6352,0.6302],[0,7.5,0.6611,0.6264],[0,8.5,0.6869,0.6227],[0,9.5,0.7125,0.619],[0,10.5,0.7379,0.6152],[0,11.5,0.7631,0.6116],[0,12.5,0.7882,0.6079],[0,13.5,0.8131,0.6043],[1,0,0.4643,0.6747],[1,1,0.4918,0.6706],[1,2,0.5192,0.6666],[1,3,0.5464,0.6625],[1,4,0.5734,0.6585],[1,5,0.6002,0.6546],[1,6,0.6269,0.6506],[1,7,0.6533,0.6467],[1,8,0.6795,0.6428],[1,9,0.7056,0.6389],[1,10,0.7315,0.6351],[1,11,0.7573,0.6313],[1,12,0.7828,0.6275],[1,13,0.8145,0.6228],[2,0,0.4735,0.6936],[2,1.5,0.5084,0.6884],[2,2.5,0.5362,0.6842],[2,3.5,0.5637,0.68],[2,4.5,0.5911,0.6759],[2,5.5,0.6182,0.6718],[2,6.5,0.6452,0.6677],[2,7.5,0.672,0.6637],[2,8.5,0.6986,0.6597],[2,9.5,0.7249,0.6557],[2,10.5,0.7512,0.6517],[2,11.5,0.7772,0.6478],[2,12.5,0.8031,0.6439],[2,13.5,0.8287,0.64],[3,0,0.4794,0.7137],[3,1.75,0.5185,0.7077],[3,2.75,0.5466,0.7034],[3,3.75,0.5746,0.6991],[3,4.75,0.6024,0.6948],[3,5.75,0.6299,0.6906],[3,6.75,0.6573,0.6864],[3,7.75,0.6844,0.6822],[3,8.75,0.7114,0.6781],[3,9.75,0.7382,0.6739],[3,10.75,0.7648,0.6698],[3,11.75,0.7912,0.6658],[3,12.75,0.8272,0.6603],[4,0,0.4892,0.7339],[4,2.25,0.536,0.7266],[4,3.25,0.5646,0.7221],[4,4.25,0.5929,0.7177],[4,5.25,0.621,0.7133],[4,6.25,0.649,0.7089],[4,7.25,0.6767,0.7046],[4,8.25,0.7042,0.7003],[4,9.25,0.7315,0.696],[4,10.25,0.7586,0.6917],[4,11.25,0.7855,0.6875],[4,12.25,0.8289,0.6807],[5,0,0.4735,0.7589],[5,1,0.503,0.7542],[5,2,0.5323,0.7495],[5,3,0.565,0.7443],[5,4.25,0.6545,0.73],[5,9.25,0.7419,0.7161],[5,10.5,0.7729,0.7112],[5,11.5,0.8021,0.7117],[5,12.5,0.8253,0.6977],[5,12.5,0.8293,0.7073],[5,13.5,0.8563,0.703]]},"files":{"holypanda":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"topre":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"mxbrown":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"mxblue":["press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","release/GENERIC"],"boxnavy":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"bluealps":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"buckling":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"mxblack":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"cream":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"alpaca":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"blackink":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"redink":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"turquoise":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"]},"packs":{"holypanda":"Holy Panda","topre":"Topre","mxbrown":"Cherry MX Brown","mxblue":"Cherry MX Blue","boxnavy":"Kailh Box Navy","bluealps":"Blue Alps","buckling":"Buckling Spring","mxblack":"Cherry MX Black","cream":"NovelKeys Cream","alpaca":"Alpaca","blackink":"Gateron Black Ink","redink":"Gateron Red Ink","turquoise":"Turquoise Tealios"},"demo":["печатай прямо здесь","каждая клавиша светится"],"untitled":"Без названия","copied":"Ссылка скопирована. Открой её на Mac.","title":"MacBook светится, когда печатаешь"}</script>
+<script src="../app.js" defer></script>
+</body>
+</html>

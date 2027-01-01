@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyrora: your MacBook lights up as you type</title>
+<meta name="description" content="The keyboard flashes, waves of color rise up the screen, and keys sound mechanical. Free, for Mac.">
+<meta name="theme-color" content="#050608">
+<link rel="canonical" href="https://ogabek0201.github.io/keyrora/">
+<link rel="alternate" hreflang="en" href="https://ogabek0201.github.io/keyrora/">
+<link rel="alternate" hreflang="ru" href="https://ogabek0201.github.io/keyrora/ru/">
+<link rel="alternate" hreflang="x-default" href="https://ogabek0201.github.io/keyrora/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your MacBook lights up as you type">
+<meta property="og:description" content="The keyboard flashes, waves of color rise up the screen, and keys sound mechanical. Free, for Mac.">
+<meta property="og:url" content="https://ogabek0201.github.io/keyrora/">
+<meta property="og:image" content="https://ogabek0201.github.io/keyrora/img/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="img/nunito.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="img/hero-dim.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="stage" id="stage" aria-hidden="true">
+    <img src="img/hero-dim.webp" alt="" width="2880" height="1620">
+    <img src="img/hero-lit.webp" alt="" width="2880" height="1620" id="lit">
+    <div id="deck"><div id="spill"></div></div>
+    <canvas id="screen" width="1512" height="982"></canvas>
+    <div id="keys"></div>
+  </div>
+
+  <header>
+    <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">Keyrora</a>
+    <nav><a href="ru/" hreflang="ru" lang="ru">По-русски</a><a href="https://github.com/ogabek0201/keyrora">GitHub</a></nav>
+  </header>
+
+  <div class="pitch">
+    <h1>Your MacBook lights up as you type</h1>
+    <p class="lead">The keyboard flashes, waves of color rise up the screen, and the keys sound mechanical. <b class="on-mac">Try it: just start typing.</b><b class="on-phone">Try it: tap the keys.</b></p>
+    <div class="get on-mac">
+      <a class="button" data-download href="https://github.com/ogabek0201/keyrora/releases/download/v1.5.2/Keyrora-1.5.2.zip">Download for Mac</a>
+      <p>Free, 1.6 MB. Needs a Mac with Apple silicon (M1 or later) and macOS 15 or later.</p>
+    </div>
+    <div class="get on-phone">
+      <button class="button" type="button" data-share>Send it to my Mac</button>
+      <p role="status" data-share-note>Keyrora only runs on a Mac. Send yourself the link and open it there.</p>
+    </div>
+  </div>
+
+  <div class="desk" role="group" aria-label="Set it up and try it">
+    <div class="group"><span id="l-effect">Effect</span>
+      <div class="seg" role="group" aria-labelledby="l-effect">
+        <button type="button" data-effect="wave" aria-pressed="true">Wave</button><button type="button" data-effect="sparks" aria-pressed="false">Sparks</button><button type="button" data-effect="glow" aria-pressed="false">Glow</button>
+      </div></div>
+    <div class="group"><span id="l-color">Colors</span>
+      <div class="dots" role="group" aria-labelledby="l-color">
+        <button type="button" data-theme="neon" aria-pressed="true" aria-label="Neon" title="Neon"></button><button type="button" data-theme="ocean" aria-pressed="false" aria-label="Ocean" title="Ocean"></button><button type="button" data-theme="sunset" aria-pressed="false" aria-label="Sunset" title="Sunset"></button><button type="button" data-theme="mono" aria-pressed="false" aria-label="White" title="White"></button>
+      </div></div>
+    <div class="group wide"><span id="l-sound">13 recorded switches</span><button type="button" data-mute aria-pressed="false">Mute</button>
+      <div class="chips" role="group" aria-labelledby="l-sound"><button type="button" data-pack="holypanda" aria-pressed="true">Holy Panda</button><button type="button" data-pack="topre" aria-pressed="false">Topre</button><button type="button" data-pack="mxbrown" aria-pressed="false">Cherry MX Brown</button><button type="button" data-pack="mxblue" aria-pressed="false">Cherry MX Blue</button><button type="button" data-pack="boxnavy" aria-pressed="false">Kailh Box Navy</button><button type="button" data-pack="bluealps" aria-pressed="false">Blue Alps</button><button type="button" data-pack="buckling" aria-pressed="false">Buckling Spring</button><button type="button" data-pack="mxblack" aria-pressed="false">Cherry MX Black</button><button type="button" data-pack="cream" aria-pressed="false">NovelKeys Cream</button><button type="button" data-pack="alpaca" aria-pressed="false">Alpaca</button><button type="button" data-pack="blackink" aria-pressed="false">Gateron Black Ink</button><button type="button" data-pack="redink" aria-pressed="false">Gateron Red Ink</button><button type="button" data-pack="turquoise" aria-pressed="false">Turquoise Tealios</button></div></div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <p class="started" role="status" hidden>Your download has started. Three steps to go.</p>
+  <h2>How to install</h2>
+  <ol>
+    <li>
+      <div class="art move" aria-hidden="true"><img src="img/icon.png" alt="" width="88" height="88"><svg viewBox="0 0 60 24" width="60"><path d="M2 12h52m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="folder" viewBox="0 0 96 80" width="96"><path d="M6 16a8 8 0 0 1 8-8h21l9 10h38a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#6f86e8"/><path d="M6 32h84v34a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#8ea2f5"/></svg></div>
+      <h3>Move it to Applications</h3>
+      <p>Open the archive you downloaded and drag Keyrora into your Applications folder. Then launch it.</p>
+    </li>
+    <li>
+      <div class="art" aria-hidden="true">
+        <div class="alert"><b>“Keyrora” Not Opened</b><span class="yes">Done</span><span class="no">Move to Trash</span></div>
+        <div class="row"><span>“Keyrora” was blocked to protect your Mac.</span><span class="yes">Open Anyway</span></div>
+      </div>
+      <h3>Allow the first launch</h3>
+      <p>Apple hasn’t checked this app yet, so your Mac will stop it. Click Done, not Move to Trash. Then open Privacy &amp; Security, scroll down and click Open Anyway.</p>
+      <a class="jump on-mac" href="x-apple.systempreferences:com.apple.preference.security?Security">Open these settings</a>
+    </li>
+    <li>
+      <div class="art" aria-hidden="true"><div class="row head">Input Monitoring</div><div class="row"><img src="img/icon.png" alt="" width="30" height="30"><span>Keyrora</span><i class="switch"></i></div></div>
+      <h3>Turn on Input Monitoring</h3>
+      <p>This is how Keyrora knows a key was pressed. If your Mac closes the app afterwards, just open it again.</p>
+      <a class="jump on-mac" href="x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent">Open Input Monitoring</a>
+    </li>
+  </ol>
+  <p class="ready">You’re done when a filled K key shows up in the menu bar.</p>
+</section>
+
+<section class="film">
+  <h2>A 38-second film, best with sound</h2>
+  <video controls playsinline preload="none" poster="img/film-en.webp" width="1280" height="720" src="film-en.mp4"></video>
+</section>
+
+<section class="trust">
+  <div>
+    <h2>What you type stays with you</h2>
+    <p>Keyrora sees which key was pressed, shows the effect and forgets it right away. It only keeps key counts and your speed record, and only on your Mac. It never goes online: there is no network code in it. The source is open, so you can <a href="https://github.com/ogabek0201/keyrora">check</a>.</p>
+  </div>
+  <div class="questions"><details><summary>Will the keys be colored?</summary><p>No. A MacBook’s backlight is white only, so the keyboard flashes white and the colors play on the screen.</p></details>
+<details><summary>Will it work on my MacBook?</summary><p>The flashes are tested on a MacBook Pro with M5. Other Apple silicon models should work, but I haven’t seen it myself. If your keyboard doesn’t flash, <a href="https://github.com/ogabek0201/keyrora/issues">tell me the model</a>. Waves and sounds don’t depend on the backlight.</p></details>
+<details><summary>Is it heavy on my Mac?</summary><p>Barely there when you’re not typing: 0.01% of one core. While you type, redrawing the screen takes about 21% of one core on battery and 35% on power. Measured on a MacBook Pro with M5.</p></details>
+<details><summary>How do I remove it?</summary><p>Quit Keyrora from the K icon in the menu bar, then drag the app from Applications to the Trash.</p></details></div>
+</section>
+
+<section class="last">
+  <h2>Try it on your own MacBook</h2>
+  <div class="get on-mac"><a class="button" data-download href="https://github.com/ogabek0201/keyrora/releases/download/v1.5.2/Keyrora-1.5.2.zip">Download for Mac</a><p>Free, 1.6 MB. Needs a Mac with Apple silicon (M1 or later) and macOS 15 or later.</p></div>
+  <div class="get on-phone"><button class="button" type="button" data-share>Send it to my Mac</button><p role="status" data-share-note>Keyrora only runs on a Mac. Send yourself the link and open it there.</p></div>
+</section>
+
+<footer>
+  <p>Keyrora is free and <a href="https://github.com/ogabek0201/keyrora">open source</a> under the MIT license. Switch recordings: <a href="https://github.com/tplai/kbsim">kbsim</a>, Thomas Lai.</p>
+  <p>MacBook and macOS are trademarks of Apple Inc. Keyrora is not affiliated with Apple.</p>
+</footer>
+
+<script id="data" type="application/json">{"lang":"en","root":"","scene":{"screen":[[0.40511,0.1139],[0.80909,0.08323],[0.82846,0.54286],[0.42568,0.5984]],"keys":[[0,0,0.4689,0.6545],[0,1.5,0.5028,0.6495],[0,2.5,0.5296,0.6456],[0,3.5,0.5563,0.6417],[0,4.5,0.5828,0.6379],[0,5.5,0.609,0.634],[0,6.5,0.6352,0.6302],[0,7.5,0.6611,0.6264],[0,8.5,0.6869,0.6227],[0,9.5,0.7125,0.619],[0,10.5,0.7379,0.6152],[0,11.5,0.7631,0.6116],[0,12.5,0.7882,0.6079],[0,13.5,0.8131,0.6043],[1,0,0.4643,0.6747],[1,1,0.4918,0.6706],[1,2,0.5192,0.6666],[1,3,0.5464,0.6625],[1,4,0.5734,0.6585],[1,5,0.6002,0.6546],[1,6,0.6269,0.6506],[1,7,0.6533,0.6467],[1,8,0.6795,0.6428],[1,9,0.7056,0.6389],[1,10,0.7315,0.6351],[1,11,0.7573,0.6313],[1,12,0.7828,0.6275],[1,13,0.8145,0.6228],[2,0,0.4735,0.6936],[2,1.5,0.5084,0.6884],[2,2.5,0.5362,0.6842],[2,3.5,0.5637,0.68],[2,4.5,0.5911,0.6759],[2,5.5,0.6182,0.6718],[2,6.5,0.6452,0.6677],[2,7.5,0.672,0.6637],[2,8.5,0.6986,0.6597],[2,9.5,0.7249,0.6557],[2,10.5,0.7512,0.6517],[2,11.5,0.7772,0.6478],[2,12.5,0.8031,0.6439],[2,13.5,0.8287,0.64],[3,0,0.4794,0.7137],[3,1.75,0.5185,0.7077],[3,2.75,0.5466,0.7034],[3,3.75,0.5746,0.6991],[3,4.75,0.6024,0.6948],[3,5.75,0.6299,0.6906],[3,6.75,0.6573,0.6864],[3,7.75,0.6844,0.6822],[3,8.75,0.7114,0.6781],[3,9.75,0.7382,0.6739],[3,10.75,0.7648,0.6698],[3,11.75,0.7912,0.6658],[3,12.75,0.8272,0.6603],[4,0,0.4892,0.7339],[4,2.25,0.536,0.7266],[4,3.25,0.5646,0.7221],[4,4.25,0.5929,0.7177],[4,5.25,0.621,0.7133],[4,6.25,0.649,0.7089],[4,7.25,0.6767,0.7046],[4,8.25,0.7042,0.7003],[4,9.25,0.7315,0.696],[4,10.25,0.7586,0.6917],[4,11.25,0.7855,0.6875],[4,12.25,0.8289,0.6807],[5,0,0.4735,0.7589],[5,1,0.503,0.7542],[5,2,0.5323,0.7495],[5,3,0.565,0.7443],[5,4.25,0.6545,0.73],[5,9.25,0.7419,0.7161],[5,10.5,0.7729,0.7112],[5,11.5,0.8021,0.7117],[5,12.5,0.8253,0.6977],[5,12.5,0.8293,0.7073],[5,13.5,0.8563,0.703]]},"files":{"holypanda":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"topre":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"mxbrown":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"mxblue":["press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","release/GENERIC"],"boxnavy":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"bluealps":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"buckling":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"mxblack":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"cream":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"alpaca":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"blackink":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"redink":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"],"turquoise":["press/BACKSPACE","press/ENTER","press/GENERIC_R0","press/GENERIC_R1","press/GENERIC_R2","press/GENERIC_R3","press/GENERIC_R4","press/SPACE","release/BACKSPACE","release/ENTER","release/GENERIC","release/SPACE"]},"packs":{"holypanda":"Holy Panda","topre":"Topre","mxbrown":"Cherry MX Brown","mxblue":"Cherry MX Blue","boxnavy":"Kailh Box Navy","bluealps":"Blue Alps","buckling":"Buckling Spring","mxblack":"Cherry MX Black","cream":"NovelKeys Cream","alpaca":"Alpaca","blackink":"Gateron Black Ink","redink":"Gateron Red Ink","turquoise":"Turquoise Tealios"},"demo":["just start typing","every key makes light"],"untitled":"Untitled","copied":"Link copied. Open it on your Mac.","title":"Your MacBook lights up as you type"}</script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -39,7 +39,7 @@ There are four color themes: Neon, Ocean, Sunset and White.
 
 Turn the sound on. You'll hear Holy Panda, Topre, Blue Alps, Buckling Spring and four more.
 
-https://github.com/user-attachments/assets/803c90eb-3db4-490b-abad-af0c81bff107
+https://github.com/user-attachments/assets/048a5ef6-5f44-48ac-a8ee-e99fb7de2f66
 
 Every switch has separate press and release recordings. All but Cherry MX Blue also have their own Space and Return.
 

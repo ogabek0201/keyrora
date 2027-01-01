@@ -39,7 +39,7 @@
 
 Включи звук. В ролике звучат Holy Panda, Topre, Blue Alps, Buckling Spring и ещё четыре.
 
-https://github.com/user-attachments/assets/52e8293f-2b75-4ef8-9543-42f67b0a282a
+https://github.com/user-attachments/assets/d1f26f97-c2cb-4ce7-8460-27f5353dd907
 
 У каждого отдельно записаны нажатие и отпускание. У всех, кроме Cherry MX Blue, свой звук ещё у пробела и Enter.
 

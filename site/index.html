@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#050608">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="{{base}}">
+<link rel="alternate" hreflang="ru" href="{{base}}ru/">
+<link rel="alternate" hreflang="x-default" href="{{base}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{h1}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{base}}img/share-{{lang}}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}img/icon.png">
+<link rel="apple-touch-icon" href="{{root}}img/icon.png">
+<link rel="preload" href="{{root}}img/nunito.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="{{root}}img/hero-dim.webp" as="image">
+<link rel="stylesheet" href="{{root}}style.css">
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="stage" id="stage" aria-hidden="true">
+    <img src="{{root}}img/hero-dim.webp" alt="" width="2880" height="1620">
+    <img src="{{root}}img/hero-lit.webp" alt="" width="2880" height="1620" id="lit">
+    <div id="deck"><div id="spill"></div></div>
+    <canvas id="screen" width="1512" height="982"></canvas>
+    <div id="keys"></div>
+  </div>
+
+  <header>
+    <a class="brand" href="#top"><img src="{{root}}img/icon.png" alt="" width="36" height="36">Keyrora</a>
+    <nav><a href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="https://github.com/ogabek0201/keyrora">GitHub</a></nav>
+  </header>
+
+  <div class="pitch">
+    <h1>{{h1}}</h1>
+    <p class="lead">{{lead}} <b class="on-mac">{{tryType}}</b><b class="on-phone">{{tryTap}}</b></p>
+    <div class="get on-mac">
+      <a class="button" data-download href="{{zip}}">{{download}}</a>
+      <p>{{need}}</p>
+    </div>
+    <div class="get on-phone">
+      <button class="button" type="button" data-share>{{send}}</button>
+      <p role="status" data-share-note>{{sendNote}}</p>
+    </div>
+  </div>
+
+  <div class="desk" role="group" aria-label="{{panel}}">
+    <div class="group"><span id="l-effect">{{effect}}</span>
+      <div class="seg" role="group" aria-labelledby="l-effect">
+        <button type="button" data-effect="wave" aria-pressed="true">{{wave}}</button><button type="button" data-effect="sparks" aria-pressed="false">{{sparks}}</button><button type="button" data-effect="glow" aria-pressed="false">{{glow}}</button>
+      </div></div>
+    <div class="group"><span id="l-color">{{colors}}</span>
+      <div class="dots" role="group" aria-labelledby="l-color">
+        <button type="button" data-theme="neon" aria-pressed="true" aria-label="{{neon}}" title="{{neon}}"></button><button type="button" data-theme="ocean" aria-pressed="false" aria-label="{{ocean}}" title="{{ocean}}"></button><button type="button" data-theme="sunset" aria-pressed="false" aria-label="{{sunset}}" title="{{sunset}}"></button><button type="button" data-theme="mono" aria-pressed="false" aria-label="{{mono}}" title="{{mono}}"></button>
+      </div></div>
+    <div class="group wide"><span id="l-sound">{{sounds}}</span><button type="button" data-mute aria-pressed="false">{{mute}}</button>
+      <div class="chips" role="group" aria-labelledby="l-sound">{{chips}}</div></div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <p class="started" role="status" hidden>{{started}}</p>
+  <h2>{{installTitle}}</h2>
+  <ol>
+    <li>
+      <div class="art move" aria-hidden="true"><img src="{{root}}img/icon.png" alt="" width="88" height="88"><svg viewBox="0 0 60 24" width="60"><path d="M2 12h52m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="folder" viewBox="0 0 96 80" width="96"><path d="M6 16a8 8 0 0 1 8-8h21l9 10h38a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#6f86e8"/><path d="M6 32h84v34a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#8ea2f5"/></svg></div>
+      <h3>{{s1}}</h3>
+      <p>{{s1text}}</p>
+    </li>
+    <li>
+      <div class="art" aria-hidden="true">
+        <div class="alert"><b>{{macNotOpened}}</b><span class="yes">{{macDone}}</span><span class="no">{{macTrash}}</span></div>
+        <div class="row"><span>{{macBlocked}}</span><span class="yes">{{macOpen}}</span></div>
+      </div>
+      <h3>{{s2}}</h3>
+      <p>{{s2text}}</p>
+      <a class="jump on-mac" href="x-apple.systempreferences:com.apple.preference.security?Security">{{openSettings}}</a>
+    </li>
+    <li>
+      <div class="art" aria-hidden="true"><div class="row head">{{macInput}}</div><div class="row"><img src="{{root}}img/icon.png" alt="" width="30" height="30"><span>Keyrora</span><i class="switch"></i></div></div>
+      <h3>{{s3}}</h3>
+      <p>{{s3text}}</p>
+      <a class="jump on-mac" href="x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent">{{openInput}}</a>
+    </li>
+  </ol>
+  <p class="ready">{{ready}}</p>
+</section>
+
+<section class="film">
+  <h2>{{filmTitle}}</h2>
+  <video controls playsinline preload="none" poster="{{root}}img/film-{{lang}}.webp" width="1280" height="720" src="{{root}}film-{{lang}}.mp4"></video>
+</section>
+
+<section class="trust">
+  <div>
+    <h2>{{trustTitle}}</h2>
+    <p>{{trust}}</p>
+  </div>
+  <div class="questions">{{questions}}</div>
+</section>
+
+<section class="last">
+  <h2>{{lastTitle}}</h2>
+  <div class="get on-mac"><a class="button" data-download href="{{zip}}">{{download}}</a><p>{{need}}</p></div>
+  <div class="get on-phone"><button class="button" type="button" data-share>{{send}}</button><p role="status" data-share-note>{{sendNote}}</p></div>
+</section>
+
+<footer>
+  <p>{{foot}}</p>
+  <p>{{marks}}</p>
+</footer>
+
+<script id="data" type="application/json">{{data}}</script>
+<script src="{{root}}app.js" defer></script>
+</body>
+</html>

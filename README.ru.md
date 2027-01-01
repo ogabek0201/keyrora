@@ -13,6 +13,8 @@
 <p align="center">
   <a href="https://github.com/ogabek0201/keyrora/releases/latest"><b>Скачать для Mac</b></a>
   &nbsp;&nbsp;&nbsp;
+  <a href="https://ogabek0201.github.io/keyrora/ru/"><b>Попробовать в браузере</b></a>
+  &nbsp;&nbsp;&nbsp;
   <a href="#послушай-13-настоящих-переключателей"><b>Смотреть со звуком</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="README.md"><b>English</b></a>
